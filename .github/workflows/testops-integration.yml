@@ -38,6 +38,7 @@ env:
   ALLURE_RESULTS: "build/allure-results"
   ALLURE_JOB_RUN_ID: ${{ github.event.inputs.ALLURE_JOB_RUN_ID }}
   ALLURE_LAUNCH_TAGS: "github, java, gradle, junit5, ${{ github.event.type }}"
+  ALLURE_GIT_FLOW: true
 
 jobs:
   all-tests:
@@ -73,6 +74,5 @@ jobs:
           TEST_BROWSER: ${{ github.event.inputs.TEST_BROWSER || 'chrome' }}
           TESTS_BU: ${{ github.event.inputs.TESTS_BU || 'ALL' }}
           TRACKER_TASK_ID: ${{ github.event.inputs.TRACKER_TASK_ID }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          REPO: ${{ github.repository }}
-          BRANCH: ${{ github.head_ref || github.ref_name }}
+          # PR_NUMBER: ${{ github.event.pull_request.number }}
+          # TEST_REPO: ${{ github.repository }}
