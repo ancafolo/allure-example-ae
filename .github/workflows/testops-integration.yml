@@ -74,3 +74,5 @@ jobs:
           TESTS_BU: ${{ github.event.inputs.TESTS_BU || 'ALL' }}
           TRACKER_TASK_ID: ${{ github.event.inputs.TRACKER_TASK_ID }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.head_ref || github.ref_name }}
