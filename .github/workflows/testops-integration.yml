@@ -1,6 +1,7 @@
 name: GitHub integration testops
 
 on:
+  pull_request:
   workflow_dispatch:
     inputs:
       TEST_ENDPOINT:
@@ -68,7 +69,8 @@ jobs:
           printenv | grep ALLURE_
           printenv | grep TEST_
         env:
-          TEST_ENDPOINT: ${{ github.event.inputs.TEST_ENDPOINT }}
-          TEST_BROWSER: ${{ github.event.inputs.TEST_BROWSER }}
-          TESTS_BU: ${{ github.event.inputs.TESTS_BU }}
+          TEST_ENDPOINT: ${{ github.event.inputs.TEST_ENDPOINT || 'https://dev.github.com' }}
+          TEST_BROWSER: ${{ github.event.inputs.TEST_BROWSER || 'chrome' }}
+          TESTS_BU: ${{ github.event.inputs.TESTS_BU || 'ALL' }}
           TRACKER_TASK_ID: ${{ github.event.inputs.TRACKER_TASK_ID }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
